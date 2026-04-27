@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        
+        printf("Child Process (PID: %d) - will become zombie\n", getpid());
+
+        for (char ch = 'a'; ch <= 'z'; ch++) {
+            printf("%c\n", ch);
+            sleep(1);
+        }
+
+        printf("Child process exiting...\n");
+    } 
+    else if (pid > 0) {
+        printf("Parent Process (PID: %d) - NOT calling wait()\n", getpid());
+
+        for (char ch = 'A'; ch <= 'Z'; ch++) {
+            printf("\t%c\n", ch);
+            sleep(2);
+        }
+        sleep(30);
+    } 
+    else {
+        printf("Fork failed!\n");
+    }
+
+    return 0;
+}
