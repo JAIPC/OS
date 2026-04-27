@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, head, size, i, j, temp;
+
+    printf("Enter number of requests: ");
+    scanf("%d", &n);
+
+    int req[n];
+
+    printf("Enter requests:\n");
+    for(i = 0; i < n; i++)
+        scanf("%d", &req[i]);
+
+    printf("Enter initial head: ");
+    scanf("%d", &head);
+
+    printf("Enter disk size: ");
+    scanf("%d", &size);
+
+    // Sort requests
+    for(i = 0; i < n-1; i++) {
+        for(j = i+1; j < n; j++) {
+            if(req[i] > req[j]) {
+                temp = req[i];
+                req[i] = req[j];
+                req[j] = temp;
+            }
+        }
+    }
+
+    int seek = 0;
+    int pos;
+
+    // Find index where head fits
+    for(i = 0; i < n; i++) {
+        if(req[i] >= head) {
+            pos = i;
+            break;
+        }
+    }
+
+    printf("\nSeek Sequence: %d ", head);
+
+    // Move RIGHT
+    for(i = pos; i < n; i++) {
+        seek += abs(req[i] - head);
+        head = req[i];
+        printf("-> %d ", head);
+    }
+
+    // Go to end
+    seek += abs((size-1) - head);
+    head = size-1;
+    printf("-> %d ", head);
+
+    // Move LEFT
+    for(i = pos-1; i >= 0; i--) {
+        seek += abs(req[i] - head);
+        head = req[i];
+        printf("-> %d ", head);
+    }
+
+    float avg = (float)seek / n;
+
+    printf("\nTotal Seek Time = %d\n", seek);
+    printf("Average Seek Length = %.2f\n", avg);
+
+    return 0;
+}

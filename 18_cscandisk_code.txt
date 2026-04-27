@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, head, size, i, j, temp;
+
+    scanf("%d", &n);
+
+    int req[n];
+
+    for(i = 0; i < n; i++)
+        scanf("%d", &req[i]);
+
+    scanf("%d %d", &head, &size);
+
+    // Sort requests
+    for(i = 0; i < n-1; i++) {
+        for(j = i+1; j < n; j++) {
+            if(req[i] > req[j]) {
+                temp = req[i];
+                req[i] = req[j];
+                req[j] = temp;
+            }
+        }
+    }
+
+    int seek = 0, pos;
+
+    // Find split point
+    for(i = 0; i < n; i++) {
+        if(req[i] >= head) {
+            pos = i;
+            break;
+        }
+    }
+
+    // Move RIGHT
+    for(i = pos; i < n; i++) {
+        seek += abs(req[i] - head);
+        head = req[i];
+    }
+
+    // Go to end
+    seek += abs((size - 1) - head);
+
+    // Jump to beginning
+    seek += (size - 1);
+    head = 0;
+
+    // Move RIGHT again (remaining requests)
+    for(i = 0; i < pos; i++) {
+        seek += abs(req[i] - head);
+        head = req[i];
+    }
+
+    float avg = (float)seek / n;
+
+    printf("Total Seek Time = %d\n", seek);
+    printf("Average Seek Length = %.2f\n", avg);
+
+    return 0;
+}
